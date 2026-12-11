@@ -1,0 +1,35 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Статьи</title>
+    <link rel="stylesheet" href="{% static 'articles/style.css' %}">
+</head>
+<body>
+
+    <h1>Список статей</h1>
+
+    <a href="{% url 'article_create' %}">
+        Создать статью
+    </a>
+
+    {% for article in articles %}
+        <article>
+            <h2>{{ article.title }}</h2>
+
+            <p>{{ article.content|linebreaksbr }}</p>
+
+            <p>{{ article.created_at|date:"d.m.Y H:i" }}</p>
+
+            <a href="{% url 'article_edit' article.id %}">
+                Редактировать
+            </a>
+        </article>
+    {% empty %}
+        <p>Статей пока нет.</p>
+    {% endfor %}
+
+</body>
+</html>
